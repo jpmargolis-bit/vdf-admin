@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VDF Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VDF admin: the app's loading-screen look. Purple halftone ground, ink-outlined sticker panels,
+   Shrikhand titles, lime for actions. Logs in with a VDF account listed in public.admins. */
+:root{--purple:#6A2BFF;--deep:#24097A;--thread:#3F10B8;--ink:#0F0B1E;--lime:#D4FF3A;--dust:#E9E2FF;--lilac:#CDBBFF;--orange:#FC6B33;--muted:#4A4560}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--purple) radial-gradient(#5A1FEA 1.6px,transparent 1.7px) 0 0/12px 12px;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+.script{font-family:Shrikhand,Georgia,serif;font-weight:400}
+.wrap{max-width:980px;margin:0 auto;padding:32px max(16px,4vw) 64px}
+header{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.pill{background:var(--lime);color:var(--deep);font-size:28px;line-height:1;padding:8px 18px 11px;border-radius:999px;border:3px solid var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink),5px 7px 0 6px var(--ink);transform:rotate(-6deg);text-shadow:2px 2px 0 #fff}
+h1{margin:0;font-size:clamp(34px,5vw,48px);line-height:1;-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--deep)}
+h2{margin:0 0 12px;font-size:26px;-webkit-text-stroke:1.2px var(--ink);text-shadow:2px 2px 0 var(--deep)}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dust)}
+.panel{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--deep);padding:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.stat{padding:14px 16px}
+.stat b{display:block;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:14px;font-weight:600;color:var(--muted)}
+.stat:nth-child(1){background:var(--lime);box-shadow:5px 5px 0 var(--ink)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:var(--ink);border:3px solid #fff;border-radius:999px;padding:5px;margin-bottom:20px}
+.tabs button{flex:1 1 auto;border:0;background:none;color:var(--lilac);font:700 15px Inter,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--lime);color:var(--ink)}
+.tabs button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn{border:2.5px solid var(--ink);background:#fff;color:var(--ink);font:700 14px Inter,sans-serif;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.btn:hover{background:var(--dust)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.go{background:var(--lime)}
+.btn.warn{background:#FFD9C8}
+.btn[disabled]{opacity:.45;cursor:default}
+input,textarea,select{font:500 16px Inter,sans-serif;color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;padding:9px 12px;background:#F6F2FF}
+textarea{width:100%;resize:vertical}
+.add{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.add input,.add textarea{flex:1 1 260px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:2px dashed var(--lilac)}
+.row:first-child{border-top:0}
+.row .main{flex:1 1 300px}
+.row .main input{width:100%;margin-top:8px}
+#quotes h3{font:800 13px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin:18px 0 8px}
+.title{font-weight:700}
+.sub{font-size:14px;color:var(--muted)}
+.votes{min-width:52px;text-align:center;background:var(--dust);border:2.5px solid var(--ink);border-radius:12px;padding:4px 6px;font-weight:800}
+.tag{display:inline-block;font-size:13px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;margin-right:6px}
+.tag.open{background:var(--dust)}.tag.planned{background:#FFD9C8}.tag.shipped{background:var(--lime)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+details{margin-top:6px}
+summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--thread)}
+blockquote{margin:8px 0 0;padding:8px 12px;background:#F6F2FF;border-radius:10px;font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.switch{width:52px;height:30px;border-radius:999px;border:2.5px solid var(--ink);background:var(--dust);position:relative;cursor:pointer;padding:0}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:var(--ink);transition:left .15s}
+.switch[aria-checked=true]{background:var(--lime)}
+.switch[aria-checked=true]::after{left:24px}
+.empty{color:var(--muted);padding:14px 0}
+.note{font-size:14px;color:var(--dust);margin-top:10px}
+.error{background:#FFD9C8;color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-weight:600}
+#login{max-width:420px;margin:8vh auto 0;display:flex;flex-direction:column;gap:12px}
+#login label{font-size:14px;font-weight:700;color:var(--thread)}
+#login input{width:100%}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.switch::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="pill script" aria-hidden="true">VDF</div>
+    <h1 class="script">Admin</h1>
+    <div class="who" id="who" hidden><span id="email"></span><button class="btn" id="logout">Log out</button></div>
+  </header>
+
+  <form id="login" class="panel" hidden>
+    <h2 class="script" style="color:var(--deep);-webkit-text-stroke:0;text-shadow:none">Log in</h2>
+    <p class="sub" style="margin:0">Use your VDF account. Only accounts on the admin list can get in.</p>
+    <label for="login-email">Email</label>
+    <input id="login-email" type="email" autocomplete="username" required>
+    <label for="login-password">Password</label>
+    <input id="login-password" type="password" autocomplete="current-password" required>
+    <div class="error" id="login-error" hidden></div>
+    <button class="btn go" type="submit">Log in</button>
+  </form>
+
+  <div id="denied" class="panel" hidden>
+    <p style="margin:0"><b>This account isn't an admin yet.</b> In Supabase, open Table Editor, then the <b>admins</b> table, and add a row with your VDF login email. Then reload this page.</p>
+  </div>
+
+  <main id="app" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="suggestions" aria-selected="true">Suggestions</button>
+      <button role="tab" data-tab="quotes" aria-selected="false">Quotes</button>
+      <button role="tab" data-tab="features" aria-selected="false">Features</button>
+      <button role="tab" data-tab="testers" aria-selected="false">Testers</button>
+      <button role="tab" data-tab="menus" aria-selected="false">Chain menus</button>
+    </div>
+    <div class="error" id="error" hidden></div>
+
+    <section data-panel="suggestions">
+      <h2 class="script">Suggestions</h2>
+      <div class="filters" id="filters"></div>
+      <div class="panel" id="suggestions"></div>
+      <p class="note">Marking an idea shipped shows it, with your note, in everyone's Shipped list. People who asked for it get a badge on the Suggestions tile.</p>
+    </section>
+
+    <section data-panel="quotes" hidden>
+      <h2 class="script">Quotes</h2>
+      <div class="panel">
+        <form class="add" id="add-quote"><label for="new-quote" hidden>New quote</label><input id="new-quote" placeholder="A new quote for Home" required><label for="new-quote-author" hidden>Author</label><input id="new-quote-author" placeholder="Who said it (optional)"><button class="btn go">Add quote</button></form>
+        <div id="quotes"></div>
+      </div>
+      <p class="note">The app shows these on Home and steps through them when tapped. Changes show the next time the app opens.</p>
+    </section>
+
+    <section data-panel="features" hidden>
+      <h2 class="script">Features</h2>
+      <div class="panel">
+        <form class="add" id="add-feature"><label for="new-feature" hidden>New feature name</label><input id="new-feature" placeholder="Feature name, exactly as the app uses it" required><button class="btn go">Add feature</button></form>
+        <div id="features"></div>
+      </div>
+      <p class="note">Released features show for everyone. Testers see every feature, released or not.</p>
+    </section>
+
+    <section data-panel="testers" hidden>
+      <h2 class="script">Testers</h2>
+      <div class="panel">
+        <form class="add" id="add-tester"><label for="new-tester" hidden>Tester email</label><input id="new-tester" type="email" placeholder="Tester's VDF login email" required><button class="btn go">Add tester</button></form>
+        <div id="testers"></div>
+      </div>
+    </section>
+
+    <section data-panel="menus" hidden>
+      <h2 class="script">Chain menus</h2>
+      <div class="panel" id="menus"></div>
+      <p class="note">Menus refresh on their own once 30 days old. Refresh marks one as old, so the next person who opens it gets a fresh copy.</p>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const db = supabase.createClient('https://ymtnpgnhzjeddvcalcak.supabase.co', 'sb_publishable_wDcp4D5Z8w3uQ1MAWftAzQ_2B8-GIXX');
+const $ = (id) => document.getElementById(id);
+const state = { tab: 'suggestions', filter: 'open', suggestions: [] };
+
+// Builds an element; every string becomes text, never markup.
+function h(tag, props = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat()) if (c != null && c !== false) el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return el;
+}
+const day = (d) => d ? new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'never';
+
+function fail(error) {
+  $('error').textContent = error?.message || String(error);
+  $('error').hidden = false;
+}
+async function run(promise) {
+  $('error').hidden = true;
+  const { data, error } = await promise;
+  if (error) { fail(error); throw error; }
+  return data;
+}
+
+// Account
+async function start() {
+  const { data: { session } } = await db.auth.getSession();
+  $('login').hidden = !!session;
+  $('who').hidden = !session;
+  if (!session) { $('app').hidden = true; $('denied').hidden = true; return; }
+  $('email').textContent = session.user.email;
+  const { data: admin } = await db.rpc('is_admin');
+  $('denied').hidden = !!admin;
+  $('app').hidden = !admin;
+  if (admin) { loadStats(); show(state.tab); }
+}
+$('login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('login-error').hidden = true;
+  const { error } = await db.auth.signInWithPassword({ email: $('login-email').value.trim(), password: $('login-password').value });
+  if (error) { $('login-error').textContent = error.message; $('login-error').hidden = false; return; }
+  start();
+});
+$('logout').addEventListener('click', async () => { await db.auth.signOut(); start(); });
+
+async function loadStats() {
+  const [s] = await run(db.rpc('admin_stats'));
+  $('stats').replaceChildren(...[
+    [s.accounts, 'accounts'], [s.new_this_week, 'new this week'], [s.ai_today, 'AI uses today'], [s.open_ideas, 'open ideas']
+  ].map(([n, label]) => h('div', { class: 'panel stat' }, h('b', {}, n.toLocaleString()), h('span', {}, label))));
+}
+
+// Tabs
+$('tabs').addEventListener('click', (e) => { const t = e.target.closest('button')?.dataset.tab; if (t) show(t); });
+function show(tab) {
+  state.tab = tab;
+  for (const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.tab === tab);
+  for (const s of document.querySelectorAll('[data-panel]')) s.hidden = s.dataset.panel !== tab;
+  ({ suggestions: loadSuggestions, quotes: loadQuotes, features: loadFeatures, testers: loadTesters, menus: loadMenus })[tab]();
+}
+
+// Suggestions
+async function loadSuggestions() {
+  state.suggestions = await run(db.from('suggestions').select('id, title, status, shipped_note, shipped_at, created_at, suggestion_votes(text, created_at)'));
+  drawSuggestions();
+}
+function drawSuggestions() {
+  const all = state.suggestions;
+  const counts = { open: 0, planned: 0, shipped: 0 };
+  all.forEach((s) => counts[s.status]++);
+  $('filters').replaceChildren(...['open', 'planned', 'shipped'].map((f) =>
+    h('button', { class: 'btn' + (state.filter === f ? ' go' : ''), onclick: () => { state.filter = f; drawSuggestions(); } },
+      `${f[0].toUpperCase() + f.slice(1)} (${counts[f]})`)));
+  const list = all.filter((s) => s.status === state.filter)
+    .sort((a, b) => b.suggestion_votes.length - a.suggestion_votes.length || b.created_at.localeCompare(a.created_at));
+  if (!list.length) { $('suggestions').replaceChildren(h('div', { class: 'empty' }, `No ${state.filter} ideas.`)); return; }
+  $('suggestions').replaceChildren(...list.map((s) => {
+    const words = s.suggestion_votes.filter((v) => v.text);
+    const others = all.filter((o) => o.id !== s.id);
+    return h('div', { class: 'row' },
+      h('div', { class: 'votes', title: 'People who want this' }, s.suggestion_votes.length),
+      h('div', { class: 'main' },
+        h('div', { class: 'title' }, h('span', { class: 'tag ' + s.status }, s.status), s.title),
+        h('div', { class: 'sub' }, s.status === 'shipped' ? `Shipped ${day(s.shipped_at)}${s.shipped_note ? ': ' + s.shipped_note : ''}` : `First asked ${day(s.created_at)}`),
+        words.length ? h('details', {}, h('summary', {}, `What people wrote (${words.length})`),
+          words.map((v) => h('blockquote', {}, v.text))) : null),
+      h('div', { class: 'acts' },
+        s.status !== 'shipped' ? h('button', { class: 'btn go', onclick: () => ship(s) }, 'Shipped') : null,
+        s.status === 'open' ? h('button', { class: 'btn', onclick: () => setStatus(s, 'planned', '') }, 'Planned') : null,
+        s.status !== 'open' ? h('button', { class: 'btn', onclick: () => setStatus(s, 'open', '') }, 'Reopen') : null,
+        h('button', { class: 'btn', onclick: () => rename(s) }, 'Rename'),
+        others.length ? mergeMenu(s, others) : null,
+        h('button', { class: 'btn warn', onclick: () => remove(s) }, 'Delete')));
+  }));
+}
+function mergeMenu(s, others) {
+  const id = 'merge-' + s.id;
+  const select = h('select', { id, onchange: async (e) => {
+    const into = others.find((o) => o.id === e.target.value);
+    e.target.value = '';
+    if (into && confirm(`Fold “${s.title}” into “${into.title}”? Its votes move over and it is removed.`)) {
+      await run(db.rpc('merge_suggestion', { duplicate: s.id, into_suggestion: into.id }));
+      loadSuggestions(); loadStats();
+    }
+  } }, h('option', { value: '' }, 'Same as…'), others.map((o) => h('option', { value: o.id }, o.title)));
+  return h('span', {}, h('label', { for: id, hidden: true }, 'Merge into another idea'), select);
+}
+async function ship(s) {
+  const note = prompt(`What changed for “${s.title}”? Everyone sees this note.`, s.shipped_note || '');
+  if (note === null) return;
+  await setStatus(s, 'shipped', note);
+}
+async function setStatus(s, status, note) {
+  await run(db.rpc('set_suggestion_status', { suggestion: s.id, new_status: status, note }));
+  loadSuggestions(); loadStats();
+}
+async function rename(s) {
+  const title = prompt('New title', s.title)?.trim();
+  if (!title || title === s.title) return;
+  await run(db.from('suggestions').update({ title }).eq('id', s.id));
+  loadSuggestions();
+}
+async function remove(s) {
+  if (!confirm(`Delete “${s.title}” and its ${s.suggestion_votes.length} votes? This can't be undone.`)) return;
+  await run(db.from('suggestions').delete().eq('id', s.id));
+  loadSuggestions(); loadStats();
+}
+
+// Quotes. New ones wait for approval before the app shows them.
+async function loadQuotes() {
+  const rows = await run(db.from('quotes').select('id, text, author, approved').order('id'));
+  const row = (q) => {
+    const id = 'quote-' + q.id;
+    const field = h('textarea', { id, rows: 2 }, q.text);
+    const by = h('input', { id: id + '-author', placeholder: 'Who said it (optional)', value: q.author || '' });
+    const save = (extra = {}) => run(db.from('quotes').update({ text: field.value.trim(), author: by.value.trim() || null, ...extra }).eq('id', q.id)).then(loadQuotes);
+    return h('div', { class: 'row' },
+      h('div', { class: 'main' }, h('label', { for: id, hidden: true }, 'Quote'), field,
+        h('label', { for: id + '-author', hidden: true }, 'Author'), by),
+      h('div', { class: 'acts' },
+        q.approved
+          ? h('button', { class: 'btn go', onclick: () => field.value.trim() && save() }, 'Save')
+          : h('button', { class: 'btn go', onclick: () => field.value.trim() && save({ approved: true }) }, 'Approve'),
+        h('button', { class: 'btn warn', onclick: async () => { if (confirm('Delete this quote?')) { await run(db.from('quotes').delete().eq('id', q.id)); loadQuotes(); } } }, 'Delete')));
+  };
+  const waiting = rows.filter((q) => q.approved === false);
+  const live = rows.filter((q) => q.approved !== false);
+  $('quotes').replaceChildren(
+    ...(waiting.length ? [h('h3', {}, `Waiting for you (${waiting.length})`), ...waiting.map(row), h('h3', {}, 'In the app')] : []),
+    ...(live.length ? live.map(row) : [h('div', { class: 'empty' }, 'No quotes yet.')]));
+}
+$('add-quote').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = $('new-quote').value.trim();
+  if (!text) return;
+  const author = $('new-quote-author').value.trim() || null;
+  await run(db.from('quotes').insert({ text, author }));
+  $('new-quote').value = '';
+  $('new-quote-author').value = '';
+  loadQuotes();
+});
+
+// Features
+async function loadFeatures() {
+  const rows = await run(db.from('features').select('name, released').order('name'));
+  $('features').replaceChildren(...rows.map((f) => h('div', { class: 'row' },
+    h('div', { class: 'main title' }, f.name),
+    h('span', { class: 'sub' }, f.released ? 'Released' : 'Testers only'),
+    h('button', { class: 'switch', role: 'switch', 'aria-checked': f.released, 'aria-label': `Release ${f.name}`,
+      onclick: async () => { await run(db.from('features').update({ released: !f.released }).eq('name', f.name)); loadFeatures(); } }))));
+}
+$('add-feature').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = $('new-feature').value.trim();
+  if (!name) return;
+  await run(db.from('features').insert({ name, released: false }));
+  $('new-feature').value = '';
+  loadFeatures();
+});
+
+// Testers
+async function loadTesters() {
+  const rows = await run(db.from('testers').select('email').order('email'));
+  $('testers').replaceChildren(...(rows.length ? rows.map((t) => h('div', { class: 'row' },
+    h('div', { class: 'main' }, t.email),
+    h('button', { class: 'btn warn', onclick: async () => { if (confirm(`Remove ${t.email} from testers?`)) { await run(db.from('testers').delete().eq('email', t.email)); loadTesters(); } } }, 'Remove')))
+    : [h('div', { class: 'empty' }, 'No testers yet.')]));
+}
+$('add-tester').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('new-tester').value.trim().toLowerCase();
+  if (!email) return;
+  await run(db.from('testers').insert({ email }));
+  $('new-tester').value = '';
+  loadTesters();
+});
+
+// Chain menus
+async function loadMenus() {
+  const rows = await run(db.from('chain_menus').select('chain, name, refreshed_at, refreshing_at').order('name'));
+  $('menus').replaceChildren(...(rows.length ? rows.map((m) => h('div', { class: 'row' },
+    h('div', { class: 'main' }, h('div', { class: 'title' }, m.name),
+      h('div', { class: 'sub' }, m.refreshing_at && Date.now() - new Date(m.refreshing_at) < 600000 ? 'Refreshing now' : `Refreshed ${day(m.refreshed_at)}`)),
+    h('button', { class: 'btn', onclick: async () => { await run(db.from('chain_menus').update({ refreshed_at: '2000-01-01T00:00:00Z' }).eq('chain', m.chain)); loadMenus(); } }, 'Refresh')))
+    : [h('div', { class: 'empty' }, 'No chain menus saved yet.')]));
+}
+
+db.auth.onAuthStateChange((event) => { if (event === 'SIGNED_OUT') start(); });
+start();
+}
+</script>
+</body>
+</html>
