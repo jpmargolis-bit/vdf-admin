@@ -65,6 +65,68 @@ blockquote{margin:8px 0 0;padding:8px 12px;background:#F6F2FF;border-radius:10px
 #login{max-width:420px;margin:8vh auto 0;display:flex;flex-direction:column;gap:12px}
 #login label{font-size:14px;font-weight:700;color:var(--thread)}
 #login input{width:100%}
+/* Users: everyone who signed up, and a read-only look at their app. */
+.badge{display:inline-block;font-size:12px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:0 8px;margin-left:6px;background:var(--dust);vertical-align:2px}
+.badge.pro{background:var(--lime)}.badge.new{background:#FFD9C8}
+dialog#viewer{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:#fff}
+dialog#viewer::backdrop{background:rgba(15,11,30,.72)}
+.viewer-wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 12px 40px}
+.viewer-bar{width:min(430px,100%);display:flex;align-items:center;gap:10px;background:var(--ink);border:3px solid #fff;border-radius:18px;padding:10px 12px}
+.viewer-bar .ro{background:var(--orange);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;border:2px solid #fff;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.viewer-bar .whose{flex:1;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+.viewer-bar .whose small{display:block;color:var(--lilac)}
+.phone{width:min(430px,100%);height:min(880px,calc(100vh - 120px));min-height:560px;border:4px solid var(--ink);border-radius:44px;box-shadow:0 0 0 4px #fff,10px 12px 0 4px var(--ink);background:var(--purple) radial-gradient(#5A1FEA 1.6px,transparent 1.7px) 0 0/12px 12px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.screen{flex:1;overflow-y:auto;padding:22px 16px 110px}
+.kicker{font:800 12px Inter,sans-serif;letter-spacing:2.5px;color:var(--lime);text-transform:uppercase}
+.screen h3.big{font-family:Shrikhand,serif;font-weight:400;font-size:40px;line-height:1.05;margin:2px 0 14px;text-shadow:3px 3px 0 var(--deep)}
+.back{background:none;border:0;color:#fff;font:700 15px Inter,sans-serif;padding:4px 0;margin-bottom:6px;cursor:pointer}
+.sticker{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--deep);padding:14px;margin-bottom:14px}
+.sticker.dark{background:var(--deep);color:#fff;border-color:var(--ink)}
+.today{position:relative;padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.today .lab{position:absolute;top:-12px;left:14px;background:var(--lime);border:2px solid var(--ink);border-radius:999px;font:800 11px Inter;letter-spacing:1.5px;padding:2px 8px}
+.today b{display:block;font-size:22px;line-height:1.1}.today span{font-size:12px;color:var(--muted);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.tile{border:3px solid var(--ink);border-radius:18px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:800 13px Inter,sans-serif;cursor:pointer;padding:8px 4px;text-align:center;line-height:1.15}
+.tile .ic{font-size:24px;line-height:1}
+.tile .n{font-size:11px;font-weight:700;opacity:.75}
+.tile:nth-child(4n+1){background:var(--lime);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.5deg)}
+.tile:nth-child(4n+2){background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--deep);transform:rotate(1.2deg)}
+.tile:nth-child(4n+3){background:var(--deep);color:#fff;box-shadow:4px 4px 0 var(--ink);transform:rotate(-.8deg)}
+.tile:nth-child(4n+4){background:var(--dust);color:var(--ink);box-shadow:4px 4px 0 var(--deep);transform:rotate(1.4deg)}
+.tile:focus-visible,.item:focus-visible,.back:focus-visible,.tabbar button:focus-visible,.seg button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:2px dashed var(--lilac);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:inherit}
+.item:first-child{border-top:0}
+button.item{cursor:pointer}
+.item .grow{flex:1}
+.item .t{font-weight:700}
+.item .s{font-size:13px;color:var(--muted)}
+.item .r{font-weight:800;text-align:right;white-space:nowrap}
+.date{min-width:46px;text-align:center;border:2.5px solid var(--ink);border-radius:12px;background:#FFD9C8;font:800 11px Inter;line-height:1.1;padding:4px 2px}
+.date b{display:block;font-size:18px}
+.detail{background:#F6F2FF;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:14px}
+.detail table{width:100%;border-collapse:collapse}.detail td{padding:3px 0}.detail td:last-child{text-align:right;font-weight:700}
+.seg{display:flex;gap:8px;margin:0 0 14px}
+.seg button{flex:1;border:3px solid var(--ink);border-radius:999px;background:var(--deep);color:#fff;font:800 16px Inter;padding:8px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.cap{font:800 12px Inter;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.bar{height:9px;background:var(--dust);border-radius:9px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--thread)}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.nav button{background:none;border:0;font:800 22px Inter;color:var(--thread);cursor:pointer;padding:0 8px}
+.nav h4{margin:0;font-family:Shrikhand,serif;font-weight:400;font-size:24px;color:var(--deep)}
+.chat{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 13px;border:2.5px solid var(--ink);border-radius:18px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.coach{background:#fff;color:var(--ink);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.me{background:var(--lime);color:var(--ink);align-self:flex-end;border-bottom-right-radius:6px}
+.msg small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.tabbar{position:absolute;left:14px;right:14px;bottom:16px;display:flex;background:var(--ink);border:3px solid #fff;border-radius:999px;padding:5px}
+.tabbar button{flex:1;border:0;background:none;color:var(--lilac);font:800 15px Inter;padding:10px;border-radius:999px;cursor:pointer}
+.tabbar button[aria-selected=true]{background:var(--lime);color:var(--ink)}
+.route{width:100%;height:180px;background:#F6F2FF;border-radius:12px;display:block;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pills span{border:2px solid var(--ink);border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700;background:var(--dust)}
+.muted{color:var(--muted)}
+.screen .empty{color:var(--muted);padding:6px 0}
+.screen .sticker.dark .empty{color:var(--lilac)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.switch::after{transition:none}}
 </style>
@@ -95,15 +157,26 @@ blockquote{margin:8px 0 0;padding:8px 12px;background:#F6F2FF;border-radius:10px
   <main id="app" hidden>
     <div class="stats" id="stats"></div>
     <div class="tabs" role="tablist" id="tabs">
-      <button role="tab" data-tab="suggestions" aria-selected="true">Suggestions</button>
+      <button role="tab" data-tab="users" aria-selected="true">Users</button>
+      <button role="tab" data-tab="suggestions" aria-selected="false">Suggestions</button>
       <button role="tab" data-tab="quotes" aria-selected="false">Quotes</button>
       <button role="tab" data-tab="features" aria-selected="false">Features</button>
+      <button role="tab" data-tab="members" aria-selected="false">Members</button>
       <button role="tab" data-tab="testers" aria-selected="false">Testers</button>
       <button role="tab" data-tab="menus" aria-selected="false">Chain menus</button>
     </div>
     <div class="error" id="error" hidden></div>
 
-    <section data-panel="suggestions">
+    <section data-panel="users">
+      <h2 class="script">Users</h2>
+      <div class="panel">
+        <input id="user-search" type="search" placeholder="Search by name or email" aria-label="Search users">
+        <div id="users"></div>
+      </div>
+      <p class="note">Open anyone to see their app the way they see it, from what their phone last synced. It's read only: nothing you do there changes their account.</p>
+    </section>
+
+    <section data-panel="suggestions" hidden>
       <h2 class="script">Suggestions</h2>
       <div class="filters" id="filters"></div>
       <div class="panel" id="suggestions"></div>
@@ -128,6 +201,15 @@ blockquote{margin:8px 0 0;padding:8px 12px;background:#F6F2FF;border-radius:10px
       <p class="note">Released features show for everyone. Testers see every feature, released or not.</p>
     </section>
 
+    <section data-panel="members" hidden>
+      <h2 class="script">Members</h2>
+      <div class="panel">
+        <input id="member-search" type="search" placeholder="Search by name or email" aria-label="Search members">
+        <div id="members"></div>
+      </div>
+      <p class="note">A free pass gives someone VDF Pro at no cost, with the same monthly Coaching Credit, until you switch it off. They need a VDF account first. Gift credit adds 50% Coaching Credit that never expires.</p>
+    </section>
+
     <section data-panel="testers" hidden>
       <h2 class="script">Testers</h2>
       <div class="panel">
@@ -144,12 +226,30 @@ blockquote{margin:8px 0 0;padding:8px 12px;background:#F6F2FF;border-radius:10px
   </main>
 </div>
 
+<dialog id="viewer" aria-label="Read-only view of a user's app">
+  <div class="viewer-wrap">
+    <div class="viewer-bar">
+      <span class="ro">Read only</span>
+      <div class="whose" id="viewer-whose"></div>
+      <button class="btn" id="viewer-close">Close</button>
+    </div>
+    <div class="phone">
+      <div class="screen" id="screen"></div>
+      <div class="tabbar" role="tablist" id="tabbar">
+        <button role="tab" data-root="home">Home</button>
+        <button role="tab" data-root="food">Food</button>
+        <button role="tab" data-root="coach">AI Coach</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 {
 const db = supabase.createClient('https://ymtnpgnhzjeddvcalcak.supabase.co', 'sb_publishable_wDcp4D5Z8w3uQ1MAWftAzQ_2B8-GIXX');
 const $ = (id) => document.getElementById(id);
-const state = { tab: 'suggestions', filter: 'open', suggestions: [] };
+const state = { tab: 'users', filter: 'open', suggestions: [] };
 
 // Builds an element; every string becomes text, never markup.
 function h(tag, props = {}, ...children) {
@@ -209,7 +309,7 @@ function show(tab) {
   state.tab = tab;
   for (const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.tab === tab);
   for (const s of document.querySelectorAll('[data-panel]')) s.hidden = s.dataset.panel !== tab;
-  ({ suggestions: loadSuggestions, quotes: loadQuotes, features: loadFeatures, testers: loadTesters, menus: loadMenus })[tab]();
+  ({ users: loadUsers, suggestions: loadSuggestions, quotes: loadQuotes, features: loadFeatures, members: loadMembers, testers: loadTesters, menus: loadMenus })[tab]();
 }
 
 // Suggestions
@@ -331,6 +431,37 @@ $('add-feature').addEventListener('submit', async (e) => {
   loadFeatures();
 });
 
+// Members: free passes and gift Coaching Credit
+async function loadMembers() {
+  state.members = await run(db.rpc('admin_members'));
+  drawMembers();
+}
+function plan(m) {
+  if (m.free_pass) return 'Free pass';
+  if (m.pro_until && new Date(m.pro_until) > new Date()) return `Pro until ${day(m.pro_until)}`;
+  return 'Not subscribed';
+}
+function drawMembers() {
+  const q = $('member-search').value.trim().toLowerCase();
+  const rows = (state.members || []).filter((m) => !q || m.email.toLowerCase().includes(q) || m.name.toLowerCase().includes(q));
+  $('members').replaceChildren(...(rows.length ? rows.map((m) => h('div', { class: 'row' },
+    h('div', { class: 'main' }, h('div', { class: 'title' }, m.name || m.email),
+      h('div', { class: 'sub' }, `${m.name ? m.email + ' · ' : ''}${plan(m)} · ${m.credit_percent}% Coaching Credit${m.free_pass && m.free_pass_note ? ' · ' + m.free_pass_note : ''}`)),
+    h('button', { class: 'btn', onclick: async () => {
+      if (!confirm(`Give ${m.name || m.email} 50% more Coaching Credit?`)) return;
+      await run(db.rpc('give_coach_credit', { person: m.user_id, percent: 50 })); loadMembers(); } }, 'Gift 50% credit'),
+    h('span', { class: 'sub' }, 'Free pass'),
+    h('button', { class: 'switch', role: 'switch', 'aria-checked': m.free_pass, 'aria-label': `Free pass for ${m.email}`,
+      onclick: async () => {
+        const note = m.free_pass ? '' : (prompt(`Free pass for ${m.name || m.email}. Add a note (optional), like "Mom" or "Beta tester":`, '') ?? null);
+        if (note === null) return;
+        await run(db.rpc('set_free_pass', { person: m.user_id, on_pass: !m.free_pass, note }));
+        loadMembers();
+      } })))
+    : [h('div', { class: 'empty' }, q ? 'No one matches.' : 'No accounts yet.')]));
+}
+$('member-search').addEventListener('input', drawMembers);
+
 // Testers
 async function loadTesters() {
   const rows = await run(db.from('testers').select('email').order('email'));
@@ -356,6 +487,344 @@ async function loadMenus() {
       h('div', { class: 'sub' }, m.refreshing_at && Date.now() - new Date(m.refreshing_at) < 600000 ? 'Refreshing now' : `Refreshed ${day(m.refreshed_at)}`)),
     h('button', { class: 'btn', onclick: async () => { await run(db.from('chain_menus').update({ refreshed_at: '2000-01-01T00:00:00Z' }).eq('chain', m.chain)); loadMenus(); } }, 'Refresh')))
     : [h('div', { class: 'empty' }, 'No chain menus saved yet.')]));
+}
+
+// Users: everyone who signed up, and a read-only look at their app.
+// The viewer only calls admin_user_files and admin_user_route, which can only read, and only for admins.
+// It has no buttons that save anything: every control here just changes what is shown.
+async function loadUsers() {
+  state.users = await run(db.rpc('admin_users'));
+  drawUsers();
+}
+function ago(d) {
+  if (!d) return 'never';
+  const mins = (Date.now() - new Date(d)) / 60000;
+  if (mins < 2) return 'just now';
+  if (mins < 60) return `${Math.round(mins)} min ago`;
+  if (mins < 48 * 60) return `${Math.round(mins / 60)} h ago`;
+  return day(d);
+}
+function drawUsers() {
+  const q = $('user-search').value.trim().toLowerCase();
+  const rows = (state.users || []).filter((u) => !q || u.email.toLowerCase().includes(q) || u.name.toLowerCase().includes(q));
+  $('users').replaceChildren(...(rows.length ? rows.map((u) => h('div', { class: 'row' },
+    h('div', { class: 'main' },
+      h('div', { class: 'title' }, u.name || u.email,
+        Date.now() - new Date(u.created_at) < 7 * 864e5 ? h('span', { class: 'badge new' }, 'New') : null,
+        u.free_pass ? h('span', { class: 'badge pro' }, 'Free pass') : u.pro ? h('span', { class: 'badge pro' }, 'Pro') : null,
+        u.confirmed ? null : h('span', { class: 'badge' }, 'Email not confirmed')),
+      h('div', { class: 'sub' }, `${u.name ? u.email + ' · ' : ''}Joined ${day(u.created_at)} · Last login ${ago(u.last_sign_in_at)} · ` +
+        (u.files || u.routes ? `Last synced ${ago(u.last_synced)}` : 'Nothing synced yet'))),
+    h('button', { class: 'btn go', onclick: () => openViewer(u) }, 'View app')))
+    : [h('div', { class: 'empty' }, q ? 'No one matches.' : 'No accounts yet.')]));
+}
+$('user-search').addEventListener('input', drawUsers);
+
+// The app saves dates as seconds since 1 January 2001.
+const appDate = (s) => new Date((s + 978307200) * 1000);
+const num = (n, digits = 0) => (n ?? 0).toLocaleString(undefined, { maximumFractionDigits: digits });
+const short = (d) => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+const long = (d) => d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+const time = (d) => d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+const clock = (secs) => {
+  secs = Math.round(secs || 0);
+  const hh = Math.floor(secs / 3600), mm = Math.floor(secs % 3600 / 60), ss = secs % 60;
+  return hh ? `${hh}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}` : `${mm}:${String(ss).padStart(2, '0')}`;
+};
+const MILE = 1609.344;
+const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const sameDay = (a, b) => startOfDay(a).getTime() === startOfDay(b).getTime();
+// Weeks start on Monday, like the app.
+function period(kind, anchor) {
+  const d = startOfDay(anchor);
+  if (kind === 'Day') return [d, new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)];
+  if (kind === 'Week') { const s = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7); return [s, new Date(s.getFullYear(), s.getMonth(), s.getDate() + 7)]; }
+  return [new Date(d.getFullYear(), d.getMonth(), 1), new Date(d.getFullYear(), d.getMonth() + 1, 1)];
+}
+
+const view = { user: null, data: {}, root: 'home', stack: [], foodPeriod: 'Day', foodAnchor: new Date(), open: new Set() };
+const list = (name) => (Array.isArray(view.data[name]) ? view.data[name] : []).map((x) => ({ ...x, when: appDate(x.date ?? 0) }));
+
+async function openViewer(u) {
+  Object.assign(view, { user: u, data: {}, root: 'home', stack: [], foodPeriod: 'Day', foodAnchor: new Date(), open: new Set(), synced: null });
+  $('viewer-whose').replaceChildren(h('b', {}, u.name || u.email), h('small', {}, 'Loading what their phone synced…'));
+  $('screen').replaceChildren();
+  $('viewer').showModal();
+  const rows = await run(db.rpc('admin_user_files', { person: u.user_id })).catch(() => null);
+  if (!rows) { $('viewer').close(); return; }
+  for (const r of rows) {
+    try { view.data[r.name] = JSON.parse(r.data); } catch { view.data[r.name] = null; }
+    if (!view.synced || r.updated_at > view.synced) view.synced = r.updated_at;
+  }
+  $('viewer-whose').replaceChildren(h('b', {}, u.name || u.email),
+    h('small', {}, rows.length ? `${u.name ? u.email + ' · ' : ''}Synced ${ago(view.synced)}` : 'Nothing synced from their phone yet'));
+  draw();
+}
+$('viewer-close').addEventListener('click', () => $('viewer').close());
+$('tabbar').addEventListener('click', (e) => {
+  const root = e.target.closest('button')?.dataset.root;
+  if (root) { view.root = root; view.stack = []; draw(); }
+});
+function push(screen) { view.stack.push(screen); draw(); }
+function draw() {
+  for (const b of $('tabbar').children) b.setAttribute('aria-selected', b.dataset.root === view.root);
+  const top = view.stack.at(-1);
+  const body = top ? [h('button', { class: 'back', onclick: () => { view.stack.pop(); draw(); } }, '‹ Back'), ...top()]
+    : ({ home: homeScreen, food: foodScreen, coach: coachScreen })[view.root]();
+  $('screen').replaceChildren(...body);
+  $('screen').scrollTop = 0;
+}
+const heading = (title) => [h('div', { class: 'kicker' }, 'Van der Fit'), h('h3', { class: 'big' }, title)];
+const empty = (text) => h('div', { class: 'empty' }, text);
+// A row that opens to show more, like the app's collapsed past activities.
+function expandable(id, row, detail) {
+  const opened = view.open.has(id);
+  return [h('button', { class: 'item', 'aria-expanded': String(opened), onclick: () => { opened ? view.open.delete(id) : view.open.add(id); draw(); } }, ...row,
+    h('span', { class: 'r', 'aria-hidden': 'true' }, opened ? '▾' : '›')), opened ? h('div', { class: 'detail' }, ...detail()) : null];
+}
+const dateChip = (d) => h('div', { class: 'date' }, d.toLocaleDateString(undefined, { weekday: 'short' }).toUpperCase(), h('b', {}, d.getDate()));
+const setText = (s) => (s.weight ? `${num(s.weight, 1)} ${s.unit}` : 'Bodyweight') + ` × ${s.reps}`;
+const kg = () => { const w = list('weights').sort((a, b) => b.when - a.when)[0]; return w ? (w.unit === 'kg' ? w.weight : w.weight * 0.45359237) : 70; };
+
+// Home
+const SECTIONS = [
+  ['Workouts', '⏱', () => (view.data.workouts || []).length, workoutsScreen],
+  ['Lifting', '🏋️', () => list('lifts').length, liftingScreen],
+  ['Runs', '🏃', () => list('activities').filter((a) => a.kind === 'run').length, () => activityScreen('run')],
+  ['Rides', '🚲', () => list('activities').filter((a) => a.kind === 'ride').length, () => activityScreen('ride')],
+  ['Swims', '🏊', () => list('swims').length, swimsScreen],
+  ['Log Yourself', '⇪', () => list('others').length, othersScreen],
+  ['Weight', '⚖️', () => list('weights').length, weightScreen],
+  ['Profile', '👤', () => null, profileScreen],
+];
+function homeScreen() {
+  const now = new Date();
+  const today = (x) => sameDay(x.when, now);
+  const eaten = list('foods').filter(today).reduce((t, f) => t + f.calories * (f.quantity ?? 1), 0);
+  const acts = list('activities').filter(today), lifts = list('lifts').filter(today), swims = list('swims').filter(today), others = list('others').filter(today).filter((o) => o.kind === 'Workouts');
+  const body = kg();
+  const burned = acts.reduce((t, a) => t + (a.calories || (a.kind === 'run' ? body * a.meters / 1000 : 0)), 0)
+    + others.reduce((t, o) => t + o.caloriesPerUnit * o.quantity, 0) + swims.reduce((t, s) => t + (s.calories || 0), 0)
+    + lifts.reduce((t, l) => t + (l.calories || 5 * body * (l.minutes ?? l.sets.length * 3) / 60), 0);
+  const target = view.data.targets?.calories ?? 2000;
+  const count = acts.length + lifts.length + swims.length + others.length;
+  return [...heading('Home'),
+    h('div', { class: 'sticker today' }, h('span', { class: 'lab' }, 'TODAY'),
+      h('div', {}, h('b', {}, count), h('span', {}, count === 1 ? 'workout' : 'workouts')),
+      h('div', {}, h('b', {}, num(burned)), h('span', {}, 'kcal burned (rough)')),
+      h('div', {}, h('b', {}, num(eaten)), h('span', {}, `kcal eaten · ${num(Math.abs(target - eaten))} ${target >= eaten ? 'left' : 'over'}`)),
+      h('div', {}, h('b', {}, num(list('activities').filter(today).reduce((t, a) => t + (a.steps || 0), 0))), h('span', {}, 'steps from runs'))),
+    h('div', { class: 'tiles' }, SECTIONS.map(([title, icon, count, screen]) => {
+      const n = count();
+      return h('button', { class: 'tile', onclick: () => push(screen) }, h('span', { class: 'ic', 'aria-hidden': 'true' }, icon), title,
+        n != null ? h('span', { class: 'n' }, `${n} saved`) : null);
+    })),
+    h('p', { class: 'note' }, 'Step counts and Apple Health data stay on their phone, so Today here can differ from what they see.')];
+}
+
+function workoutsScreen() {
+  const logs = list('logs');
+  const workouts = view.data.workouts || [];
+  return [...heading('Workouts'), h('div', { class: 'sticker' }, workouts.length ? workouts.flatMap((w) => {
+    const mine = logs.filter((l) => l.workoutID === w.id).sort((a, b) => b.when - a.when);
+    const summary = (w.movements || []).map((m) => [m.reps, m.name, m.weight && '@ ' + m.weight].filter(Boolean).join(' ')).filter(Boolean).join(' · ');
+    return expandable('w' + w.id, [h('div', { class: 'grow' }, h('div', { class: 't' }, w.name || 'Untitled'),
+      h('div', { class: 's' }, `${w.format} · ${w.durationMin} min · ${mine.length} logged`))],
+    () => [summary ? h('p', { style: 'margin:0 0 8px' }, summary) : null,
+      (w.segments || []).length ? h('p', { class: 'muted', style: 'margin:0 0 8px' }, 'Intervals: ' + w.segments.map((s) => `${s.label || 'Work'} ${clock(s.seconds)}`).join(' · ')) : null,
+      mine.length ? h('table', {}, mine.map((l) => h('tr', {}, h('td', {}, long(l.when) + (l.notes ? ' · ' + l.notes : '')), h('td', {}, l.result)))) : h('div', { class: 'muted' }, 'Not done yet.')]);
+  }) : empty('No saved workouts.'))];
+}
+
+function liftingScreen() {
+  const sessions = list('lifts').sort((a, b) => b.when - a.when);
+  const toKg = (s) => s.unit === 'kg' ? s.weight : s.weight * 0.45359237;
+  const best = {};
+  for (const ses of sessions) for (const s of ses.sets || []) {
+    const k = s.exercise.trim().toLowerCase(), o = best[k];
+    if (!o || toKg(s) > toKg(o.s) || (toKg(s) === toKg(o.s) && s.reps > o.s.reps)) best[k] = { s, when: ses.when };
+  }
+  const records = Object.values(best).sort((a, b) => a.s.exercise.localeCompare(b.s.exercise));
+  return [...heading('Lifting'),
+    h('div', { class: 'sticker' }, h('div', { class: 'cap' }, 'Sessions'), sessions.length ? sessions.flatMap((ses) => {
+      const groups = [];
+      for (const s of ses.sets || []) { const k = s.exercise.trim().toLowerCase(); let g = groups.find((x) => x.k === k); if (!g) groups.push(g = { k, name: s.exercise, sets: [] }); g.sets.push(s); }
+      return expandable('l' + ses.id, [dateChip(ses.when), h('div', { class: 'grow' }, h('div', { class: 't' }, ses.title || 'Unnamed'),
+        h('div', { class: 's' }, `${groups.length} exercises · ${(ses.sets || []).length} sets${ses.minutes ? ` · ${num(ses.minutes)} min` : ''}${ses.calories ? ` · ${num(ses.calories)} kcal` : ''}`))],
+      () => groups.map((g) => h('div', { style: 'margin-bottom:8px' }, h('b', {}, g.name),
+        h('table', {}, g.sets.map((s, i) => h('tr', {}, h('td', {}, `Set ${i + 1}`), h('td', {}, setText(s))))))));
+    }) : empty('No lifting sessions.')),
+    h('div', { class: 'sticker' }, h('div', { class: 'cap' }, 'Records'), records.length ? records.map((r) => h('div', { class: 'item' },
+      h('div', { class: 'grow' }, h('div', { class: 't' }, r.s.exercise), h('div', { class: 's' }, short(r.when))),
+      h('div', { class: 'r' }, setText(r.s)))) : empty('No records yet.'))];
+}
+
+function activityScreen(kind) {
+  const acts = list('activities').filter((a) => a.kind === kind).sort((a, b) => b.when - a.when);
+  const miles = acts.reduce((t, a) => t + a.meters / MILE, 0);
+  const pace = (a) => a.meters < 10 || !a.seconds ? '—' : kind === 'run' ? `${clock(a.seconds / (a.meters / MILE))} /mi` : `${num((a.meters / MILE) / (a.seconds / 3600), 1)} mph`;
+  return [...heading(kind === 'run' ? 'Runs' : 'Rides'),
+    h('div', { class: 'sticker dark' }, h('b', { style: 'font-size:26px' }, num(miles, 1)), ` miles in ${acts.length} ${kind === 'run' ? 'run' : 'ride'}${acts.length === 1 ? '' : 's'}`),
+    h('div', { class: 'sticker' }, acts.length ? acts.flatMap((a) => expandable('a' + a.id,
+      [dateChip(a.when), h('div', { class: 'grow' }, h('div', { class: 't' }, a.title || (kind === 'run' ? 'Run' : 'Ride')),
+        h('div', { class: 's' }, `${num(a.meters / MILE, 2)} mi · ${clock(a.seconds)} · ${pace(a)}`))],
+      () => {
+        const svg = h('div', {}, h('div', { class: 'muted' }, 'Loading route…'));
+        loadRoute(a, svg);
+        return [svg, h('table', {},
+          h('tr', {}, h('td', {}, 'When'), h('td', {}, `${long(a.when)}, ${time(a.when)}`)),
+          h('tr', {}, h('td', {}, 'Elevation gain'), h('td', {}, `${num((a.gain || 0) * 3.28084)} ft`)),
+          a.heartRate ? h('tr', {}, h('td', {}, 'Average heart rate'), h('td', {}, `${a.heartRate} bpm`)) : null,
+          a.calories ? h('tr', {}, h('td', {}, 'Calories'), h('td', {}, num(a.calories))) : null,
+          a.steps ? h('tr', {}, h('td', {}, 'Steps'), h('td', {}, num(a.steps))) : null,
+          ...Object.entries(a.best || {}).sort((x, y) => x[1] - y[1]).map(([d, s]) => h('tr', {}, h('td', {}, `Best ${d}`), h('td', {}, clock(s)))))];
+      })) : empty(`No ${kind === 'run' ? 'runs' : 'rides'} yet.`))];
+}
+const routes = new Map();
+async function loadRoute(a, into) {
+  const key = view.user.user_id + a.id;
+  if (!routes.has(key)) routes.set(key, run(db.rpc('admin_user_route', { person: view.user.user_id, activity: a.id })).then((t) => (t ? JSON.parse(t) : [])).catch(() => []));
+  const points = await routes.get(key);
+  if (!points.length) { into.replaceChildren(h('div', { class: 'muted', style: 'margin-bottom:8px' }, 'No route saved, such as for an import without GPS.')); return; }
+  const lats = points.map((p) => p.latitude), lons = points.map((p) => p.longitude);
+  const [minLat, maxLat, minLon, maxLon] = [Math.min(...lats), Math.max(...lats), Math.min(...lons), Math.max(...lons)];
+  const scaleX = Math.cos((minLat + maxLat) / 2 * Math.PI / 180);
+  const w = Math.max((maxLon - minLon) * scaleX, 1e-6), hgt = Math.max(maxLat - minLat, 1e-6), size = Math.max(w, hgt);
+  const xy = (p) => [10 + 380 * (((p.longitude - minLon) * scaleX) + (size - w) / 2) / size, 10 + 160 * ((maxLat - p.latitude) + (size - hgt) / 2) / size];
+  let d = '';
+  for (const p of points) { const [x, y] = xy(p); d += `${p.startsLine || !d ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`; }
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 400 180'); svg.setAttribute('class', 'route'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Route shape');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', d); path.setAttribute('fill', 'none'); path.setAttribute('stroke', '#6A2BFF'); path.setAttribute('stroke-width', '3.5'); path.setAttribute('stroke-linejoin', 'round'); path.setAttribute('stroke-linecap', 'round');
+  svg.append(path);
+  into.replaceChildren(svg);
+}
+
+function swimsScreen() {
+  const swims = list('swims').sort((a, b) => b.when - a.when);
+  return [...heading('Swims'), h('div', { class: 'sticker' }, swims.length ? swims.map((s) => {
+    const dist = s.laps * s.poolLength;
+    return h('div', { class: 'item' }, dateChip(s.when), h('div', { class: 'grow' }, h('div', { class: 't' }, s.title || 'Swim'),
+      h('div', { class: 's' }, `${s.laps} laps of ${num(s.poolLength)} ${s.unit} · ${clock(s.seconds)}${s.seconds && dist ? ` · ${clock(s.seconds / dist * 100)} /100 ${s.unit}` : ''}`)),
+      h('div', { class: 'r' }, `${num(dist)} ${s.unit}`));
+  }) : empty('No swims yet.'))];
+}
+
+function othersScreen() {
+  const all = list('others').sort((a, b) => b.when - a.when);
+  return [...heading('Log Yourself'), ...['Workouts', 'Recovery'].map((kind) => {
+    const rows = all.filter((o) => (o.kind || 'Workouts') === kind);
+    return h('div', { class: 'sticker' }, h('div', { class: 'cap' }, kind), rows.length ? rows.flatMap((o) => expandable('o' + o.id,
+      [dateChip(o.when), h('div', { class: 'grow' }, h('div', { class: 't' }, o.name), h('div', { class: 's' }, `${num(o.quantity, 2)} ${o.unit}`)),
+        h('div', { class: 'r' }, `${num(o.caloriesPerUnit * o.quantity)} kcal`)],
+      () => [o.notes ? h('p', { style: 'margin:0' }, o.notes) : h('div', { class: 'muted' }, 'No notes.')])) : empty(`No ${kind.toLowerCase()} logged.`));
+  })];
+}
+
+function weightScreen() {
+  const rows = list('weights').sort((a, b) => b.when - a.when);
+  return [...heading('Weight'), h('div', { class: 'sticker' }, rows.length ? rows.map((w, i) => {
+    const prev = rows[i + 1];
+    const lb = (x) => x.unit === 'kg' ? x.weight / 0.45359237 : x.weight;
+    const change = prev ? lb(w) - lb(prev) : null;
+    return h('div', { class: 'item' }, dateChip(w.when), h('div', { class: 'grow' }, h('div', { class: 't' }, long(w.when)),
+      change != null ? h('div', { class: 's' }, `${change > 0 ? '+' : ''}${num(change, 1)} lb from the last weigh-in`) : null),
+      h('div', { class: 'r' }, `${num(w.weight, 1)} ${w.unit}`));
+  }) : empty('No weigh-ins yet.'))];
+}
+
+const PROFILE = {
+  sex: { male: 'Male', female: 'Female', unsaid: 'Rather not say' },
+  activity: { desk: 'Mostly sitting', light: 'Lightly active', moderate: 'Active', very: 'Very active', athlete: 'Athlete' },
+  goal: { lose: 'Lose fat', maintain: 'Stay where I am', build: 'Build muscle', perform: 'Train for performance' },
+  experience: { new: 'New to training', returning: 'Getting back into it', regular: 'Train regularly', competitive: 'Compete' },
+};
+function profileScreen() {
+  const p = view.data.profile;
+  if (!p) return [...heading('Profile'), h('div', { class: 'sticker' }, empty('They haven\'t set up a profile.'))];
+  const age = p.birthdate != null ? Math.floor((Date.now() - appDate(p.birthdate)) / (365.25 * 864e5)) : p.age;
+  const height = p.heightCm ? (p.metric ? `${num(p.heightCm)} cm` : `${Math.floor(p.heightCm / 2.54 / 12)}′ ${Math.round(p.heightCm / 2.54 % 12)}″`) : null;
+  const row = (k, v) => v || v === 0 ? h('tr', {}, h('td', {}, k), h('td', {}, v)) : null;
+  return [...heading('Profile'), h('div', { class: 'sticker' }, h('div', { class: 'detail', style: 'margin:0;background:none;padding:0' }, h('table', {},
+    row('Sex', PROFILE.sex[p.sex]), row('Age', age != null ? num(age) : null), row('Height', height),
+    row('Activity', PROFILE.activity[p.activity]), row('Goal', PROFILE.goal[p.goal] + (p.goal === 'lose' ? ` (${num(p.pace, 1)} lb a week)` : '')),
+    row('Experience', PROFILE.experience[p.experience]), row('Days a week', p.daysPerWeek),
+    row('Training for', p.trainingFor), row('Limitations', p.limitations),
+    row('Steady-day burn', p.steadyBurn ? `${num(p.steadyBurn)} kcal${p.steadyBurnMine ? ' (their own figure)' : ''}` : null))),
+    (p.sports || []).length ? h('div', { class: 'pills', style: 'margin-top:10px' }, p.sports.map((s) => h('span', {}, s))) : null,
+    p.steadyBurnNote ? h('p', { class: 'muted', style: 'margin:10px 0 0;font-size:14px' }, p.steadyBurnNote) : null)];
+}
+
+// Food
+function foodScreen() {
+  const t = view.data.targets || { calories: 2000, protein: 100, carbs: 250, fat: 67 };
+  const foods = list('foods');
+  const now = new Date();
+  const todayCal = foods.filter((f) => sameDay(f.when, now)).reduce((s, f) => s + f.calories * (f.quantity ?? 1), 0);
+  const [from, to] = period(view.foodPeriod, view.foodAnchor);
+  const days = Math.round((to - from) / 864e5);
+  const inside = foods.filter((f) => f.when >= from && f.when < to);
+  const sum = (k) => inside.reduce((s, f) => s + (f[k] == null ? 0 : f[k] * (f.quantity ?? 1)), 0);
+  const partial = (k) => inside.some((f) => f[k] == null);
+  const label = view.foodPeriod === 'Day' ? (sameDay(from, now) ? 'Today' : short(from))
+    : view.foodPeriod === 'Week' ? (sameDay(from, period('Week', now)[0]) ? 'This week' : `Week of ${short(from)}`)
+    : from.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const shift = (n) => {
+    const a = view.foodAnchor;
+    view.foodAnchor = view.foodPeriod === 'Day' ? new Date(a.getFullYear(), a.getMonth(), a.getDate() + n)
+      : view.foodPeriod === 'Week' ? new Date(a.getFullYear(), a.getMonth(), a.getDate() + 7 * n) : new Date(a.getFullYear(), a.getMonth() + n, 1);
+    draw();
+  };
+  const meter = (k, goal) => {
+    const v = k === 'calories' ? sum('calories') : sum(k);
+    return h('div', {}, h('div', { class: 'cap' }, k), h('div', {}, h('b', { style: k === 'calories' ? 'font-size:28px' : 'font-size:18px' }, num(v)),
+      ` / ${num(goal * days)} ${k === 'calories' ? 'kcal' : 'g'}${k !== 'calories' && partial(k) ? ' · partial' : ''}`),
+      h('div', { class: 'bar' }, h('i', { style: `width:${Math.min(100, goal ? 100 * v / (goal * days) : 0)}%` })));
+  };
+  const byDay = new Map();
+  for (const f of inside.sort((a, b) => b.when - a.when)) { const k = startOfDay(f.when).getTime(); byDay.set(k, [...(byDay.get(k) || []), f]); }
+  const diet = view.data.diet;
+  const dietText = diet ? [...(diet.diets || []), ...(diet.customDiets || []), ...(diet.allergens || []).map((a) => 'no ' + a), ...(diet.foods || []).map((f) => 'avoid ' + f)].join(', ') : '';
+  const menus = list('menus').sort((a, b) => b.when - a.when);
+  return [
+    h('div', { style: 'display:flex;align-items:end;justify-content:space-between' }, h('div', {}, ...heading('Food')),
+      h('div', { style: 'font-weight:700;margin-bottom:18px;color:var(--dust)' }, todayCal <= t.calories ? `${num(t.calories - todayCal)} cal left` : `${num(todayCal - t.calories)} cal over`)),
+    h('div', { class: 'sticker dark' }, h('div', { class: 'item', style: 'border:0;padding:0' },
+      h('div', { class: 'grow' }, h('div', { class: 't' }, 'Diet and allergies'), h('div', { class: 's', style: 'color:var(--lilac)' }, dietText || 'None set')),
+      h('div', { class: 'grow' }, h('div', { class: 't' }, 'Daily targets'), h('div', { class: 's', style: 'color:var(--lilac)' }, `${num(t.calories)} kcal · P ${num(t.protein)} · C ${num(t.carbs)} · F ${num(t.fat)} g`)))),
+    h('div', { class: 'seg' }, ['Day', 'Week', 'Month'].map((p) => h('button', { 'aria-pressed': String(view.foodPeriod === p), onclick: () => { view.foodPeriod = p; draw(); } }, p))),
+    h('div', { class: 'sticker' },
+      h('div', { class: 'nav' }, h('button', { 'aria-label': 'Previous', onclick: () => shift(-1) }, '‹'), h('h4', {}, label), h('button', { 'aria-label': 'Next', onclick: () => shift(1) }, '›')),
+      meter('calories', t.calories),
+      h('div', { class: 'macros' }, meter('protein', t.protein), meter('carbs', t.carbs), meter('fat', t.fat)),
+      byDay.size ? [...byDay].flatMap(([k, items]) => {
+        const d = new Date(k);
+        const rows = items.map((f) => h('tr', {}, h('td', {}, `${time(f.when)} · ${f.name}${f.quantity !== 1 ? ` × ${num(f.quantity, 2)}` : ''}`,
+          h('div', { class: 'muted', style: 'font-size:12px' }, ['protein', 'carbs', 'fat'].map((m) => `${m[0].toUpperCase()} ${f[m] == null ? '?' : num(f[m] * (f.quantity ?? 1))}`).join(' · '))),
+          h('td', {}, num(f.calories * (f.quantity ?? 1)))));
+        return view.foodPeriod === 'Day' ? [h('div', { class: 'detail', style: 'margin-top:8px' }, h('table', {}, rows))]
+          : expandable('d' + k, [dateChip(d), h('div', { class: 'grow' }, h('div', { class: 't' }, d.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })),
+            h('div', { class: 's' }, `${items.length} ${items.length === 1 ? 'food' : 'foods'}`)), h('div', { class: 'r' }, num(items.reduce((s, f) => s + f.calories * (f.quantity ?? 1), 0)))],
+          () => [h('table', {}, rows)]);
+      }) : empty('Nothing logged.')),
+    h('div', { class: 'sticker' }, h('div', { class: 'cap' }, 'Scanned menus'), menus.length ? menus.flatMap((m) => expandable('m' + m.id,
+      [dateChip(m.when), h('div', { class: 'grow' }, h('div', { class: 't' }, m.name), h('div', { class: 's' }, `${(m.dishes || []).length} dishes`))],
+      () => [h('table', {}, [...(m.dishes || [])].sort((a, b) => b.score - a.score).map((d) => h('tr', {},
+        h('td', {}, d.name, h('div', { class: 'muted', style: 'font-size:12px' }, `${num(d.calories)} kcal · P ${num(d.protein)} · score ${d.score}`)), h('td', {}, d.section))))])) : empty('No menus scanned.')),
+    h('div', { class: 'sticker' }, h('div', { class: 'cap' }, 'Saved foods'), list('saved-foods').length
+      ? h('div', { class: 'pills', style: 'margin-top:6px' }, list('saved-foods').map((f) => h('span', {}, `${f.name} · ${num(f.calories)}`))) : empty('None yet.')),
+  ];
+}
+
+// AI Coach
+function coachScreen() {
+  const chat = list('coach-chat');
+  return [...heading('AI Coach'), chat.length
+    ? h('div', { class: 'chat' }, chat.map((m) => h('div', { class: 'msg ' + (m.fromCoach ? 'coach' : 'me') }, m.text, h('small', {}, `${short(m.when)}, ${time(m.when)}`))))
+    : h('div', { class: 'sticker' }, empty('No coach chats yet.'))];
 }
 
 db.auth.onAuthStateChange((event) => { if (event === 'SIGNED_OUT') start(); });
